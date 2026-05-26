@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak Your Mind - Le Van Bi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap');
+ 
+  :root {
+    --ink: #0f0e0d;
+    --cream: #f5f0e8;
+    --red: #c0392b;
+    --gold: #b8973a;
+    --muted: #6b6560;
+    --line: #ddd8ce;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+ 
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+  }
+ 
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      var(--line) 39px,
+      var(--line) 40px
+    );
+    opacity: 0.4;
+  }
+ 
+  .cover-inner { position: relative; z-index: 1; }
+ 
+  .competition-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+ 
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 80px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-style: normal;
+  }
+ 
+  .cover h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+ 
+  .cover-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+  }
+ 
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 32px auto;
+  }
+ 
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+    margin-top: 60px;
+    max-width: 700px;
+    width: 100%;
+  }
+ 
+  .meta-item {
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 20px 16px;
+  }
+ 
+  .meta-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 8px;
+  }
+ 
+  .meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+ 
+  /* SCRIPT SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    border-bottom: 1px solid var(--line);
+  }
+ 
+  .lang-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 6px 14px;
+    display: inline-block;
+    margin-bottom: 40px;
+  }
+ 
+  .lang-badge.en {
+    background: var(--red);
+  }
+ 
+  .scene {
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px dashed var(--line);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 40px;
+  }
+ 
+  .scene:last-child { border-bottom: none; }
+ 
+  .scene-meta { text-align: right; }
+ 
+  .scene-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--line);
+    line-height: 1;
+  }
+ 
+  .scene-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: block;
+  }
+ 
+  .scene-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+ 
+  .script-text {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--ink);
+    font-weight: 300;
+  }
+ 
+  .script-text strong {
+    font-weight: 500;
+  }
+ 
+  .highlight-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--red);
+    line-height: 1.6;
+    margin: 20px 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--red);
+  }
+ 
+  .direction {
+    margin-top: 20px;
+    padding: 14px 18px;
+    background: rgba(0,0,0,0.04);
+    border-left: 2px solid var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+ 
+  .trend-label {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 3px 8px;
+    margin-bottom: 12px;
+  }
+ 
+  footer {
+    text-align: center;
+    padding: 60px 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+ 
+  @media (max-width: 600px) {
+    .scene { grid-template-columns: 1fr; gap: 16px; }
+    .scene-meta { text-align: left; }
+    .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="competition-tag">Speak Your Mind HK SU26 - FPT University Can Tho</div>
+    <h1>Tiên Phong<br><em>Công Nghệ</em></h1>
+    <div class="divider"></div>
+    <p class="cover-sub">AI trong Học Tập &nbsp;|&nbsp; Lê Văn Bi &nbsp;|&nbsp; Khoa CNTT</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Thời lượng</span>
+        <span class="meta-value">3:00</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Số cảnh</span>
+        <span class="meta-value">8</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Số chữ</span>
+        <span class="meta-value">~450</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tốc độ</span>
+        <span class="meta-value">145/ph</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- VIETNAMESE VERSION -->
+<div class="section">
+  <div class="lang-badge">Phiên bản Tiếng Việt</div>
+ 
+  <!-- SCENE 1 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">01</div>
+      <span class="scene-time">0:00 - 0:22</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Mở đầu - Đánh thức cảm xúc</span>
+      <div class="script-text">
+        2 giờ sáng. Đèn bàn vẫn sáng. Tôi nhìn vào trang sách lần thứ mười lăm - mà không hiểu một chữ nào.<br><br>
+        Không phải vì tôi lười. Không phải vì tôi kém.<br><br>
+        <div class="highlight-line">Vì cách chúng ta đang dạy và đang học - đã bị phá vỡ rồi.</div>
+        Và tôi nghĩ bạn cũng đã cảm thấy điều đó.
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: close-up mặt bàn lúc 2h sáng, sách vở, ly cà-phê nguội lạnh, ánh mắt mệt mỏi<br>
+        NHẠC NỀN: tiếng kim đồng hồ, im lặng sau đó nhạt dần<br>
+        GIỌNG: chậm, thiết tha - như đang nói với chính mình
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 2 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">02</div>
+      <span class="scene-time">0:22 - 0:45</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Vấn đề - Thế giới không chờ ai</span>
+      <div class="script-text">
+        ChatGPT đạt 100 triệu người dùng trong 2 tháng. Instagram cần 2,5 năm. Điện thoại cần 16 năm.<br><br>
+        Thế giới không ngừng lại cho chúng ta ôn bài.<br><br>
+        <div class="highlight-line">Những kỹ năng bạn học hôm nay - có thể là kỹ năng của một ngành nghề không còn tồn tại sau 3 năm.</div>
+        Vậy sinh viên phải làm gì trước tốc độ đó?
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: màn hình số liệu ChatGPT, Instagram, điện thoại - hiệu ứng đếm ngược lên<br>
+        TREND NOTE: dùng giai điệu "This is the sign you've been waiting for" làm nhạc nền ngắn<br>
+        NHẠC: bắt đầu tăng nhẹ
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 3 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">03</div>
+      <span class="scene-time">0:45 - 1:05</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Chuyển tiếp - Góc nhìn khác</span>
+      <div class="script-text">
+        Mọi người nói: "AI sẽ cướp việc làm của bạn."<br><br>
+        Họ nói đúng. Nhưng họ quên mất một nửa câu chuyện.<br><br>
+        <div class="highlight-line">AI sẽ cướp việc làm của những người không biết dùng AI.</div>
+        Chúng ta không thể chọn có sống trong thời đại này hay không. Nhưng chúng ta có thể chọn: là người biết sử dụng công cụ mạnh nhất của thế kỉ này - hay không.
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: split screen - một bên sinh viên sợ hãi AI, một bên sinh viên viết code với AI<br>
+        NHẠC: đổi sang giai điệu tích cực, năng động
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 4 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">04</div>
+      <span class="scene-time">1:05 - 1:35</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Câu chuyện cá nhân - Thật, không trang điểm</span>
+      <div class="script-text">
+        Tôi là Bi. Sinh viên năm 2, Công nghệ thông tin, FPT Cần Thơ.<br><br>
+        Tôi không phải sinh viên giỏi nhất lớp. Nhưng học kì này, tôi đã dùng AI để hiểu sâu hơn bất kì ai khác trong nhóm.<br><br>
+        Không phải để chép bài. Để đặt câu hỏi mà giáo viên không có thời gian giải thích hết.<br><br>
+        <div class="highlight-line">Và lần đầu tiên trong cuộc đời sinh viên - tôi cảm thấy mình đang học, không phải đang ghi chép.</div>
+        Đó là sự khác biệt.
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: màn hình laptop với code thật, flashcard học tập, quiz AI tạo ra<br>
+        GIỌNG: thật, không như đang đọc - như đang kể lại với bạn<br>
+        QUAN TRỌNG: quay thật hoặc màn hình recording thực tế
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 5 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">05</div>
+      <span class="scene-time">1:35 - 2:10</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Giải pháp - 3 cách tiên phong thật sự</span>
+      <div class="script-text">
+        Tiên phong không phải là mở ChatGPT và paste đề bài vào.<br><br>
+        Tiên phong là biết dùng AI để trở nên sắc bén hơn.<br><br>
+        <strong>Một:</strong> Dùng AI để đặt câu hỏi - không phải lấy đáp án. <span style="color:var(--muted); font-size:14px;">(Ai cũng có thể hỏi. Người tiên phong biết hỏi gì.)</span><br><br>
+        <strong>Hai:</strong> Dùng AI để kiểm tra bạn hiểu bài - không phải để thay thế việc tự đọc. <span style="color:var(--muted); font-size:14px;">(AI như một giáo viên 24/7 - nhưng chỉ hữu ích nếu bạn đã tự suy nghĩ trước.)</span><br><br>
+        <strong>Ba:</strong> Dùng AI để biến kiến thức thành sản phẩm thật. <span style="color:var(--muted); font-size:14px;">(Một bài báo cáo. Một công cụ. Một thứ gì đó có giá trị cho người khác.)</span><br><br>
+        <div class="highlight-line">Đây là ranh giới giữa người học và người tiên phong.</div>
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: 3 thẻ hiện ra theo từng điểm, âm thanh "pop" nhẹ mỗi thẻ<br>
+        TEXT ON SCREEN: hiện dần theo lời thoại - mỗi điểm một dòng<br>
+        TREND NOTE: cú pháp "One / Two / Three" theo nhịp như TED Talk viral
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 6 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">06</div>
+      <span class="scene-time">2:10 - 2:28</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Cảnh báo - Phần tối quan trọng</span>
+      <div class="script-text">
+        Nhưng tôi phải nói thật.<br><br>
+        Có một mối nguy hiểm không ai nói với bạn.<br><br>
+        <div class="highlight-line">Nếu bạn dùng AI để không phải tự nghĩ - bạn đang luyện cho não bộ từ bỏ khả năng tự nghĩ.</div>
+        Không phải AI để cướp việc của bạn. Chính bạn đang tự cướp đi khả năng của chính mình.<br><br>
+        Công cụ chỉ trở nên mạnh khi người cầm nó mạnh hơn. Điều đó bắt đầu bằng sự trung thực với chính mình.
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: bóng đèn - một mặt sáng, một mặt tối<br>
+        GIỌNG: chậm lại rõ ràng, nghiêm túc hơn hẳn các cảnh trước<br>
+        NHẠC: tắt hoặc giảm tối thiểu - để lời nói sống
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 7 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">07</div>
+      <span class="scene-time">2:28 - 2:48</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Tầm nhìn - Thế hệ của chúng ta</span>
+      <div class="script-text">
+        Thế hệ chúng ta là thế hệ đầu tiên lớn lên cùng AI.<br><br>
+        Không phải thế hệ phải chịu đựng nó. Không phải thế hệ bị để lại phía sau.<br><br>
+        <div class="highlight-line">Thế hệ chúng ta là thế hệ đầu tiên có cơ hội định hình lại cách con người học, sáng tạo và giải quyết vấn đề - với AI bên cạnh.</div>
+        Sinh viên FPT có đủ công cụ. Có đủ môi trường. Có đủ động lực.<br><br>
+        Chỉ còn một câu hỏi: chúng ta có chọn sớm hay không?
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: sinh viên FPT, campus, ảnh nhóm làm việc thực tế<br>
+        NHẠC: tăng mạnh dần, cảm giác hùng khí nhưng không phóng đại<br>
+        GIỌNG: ấm áp, tự tin - như người đã tìm thấy hướng đi của mình
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SCENE 8 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">08</div>
+      <span class="scene-time">2:48 - 3:00</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Kết thúc - Khắc vào tâm trí</span>
+      <div class="script-text">
+        Tiên phong công nghệ không bắt đầu từ ngày mai.<br><br>
+        <div class="highlight-line">Nó bắt đầu từ cách bạn chọn học - ngay hôm nay.</div>
+        <br>
+        [Dừng. Nhìn thẳng vào camera.]<br><br>
+        Tôi là Lê Văn Bi - sinh viên FPT.<br>
+        Và tôi chọn - tiên phong.
+      </div>
+      <div class="direction">
+        HÌNH ẢNH: nhìn thẳng vào camera, ánh mắt tự tin, không cười quá lớn<br>
+        KÉO DÀI mỗi chữ cuối 0.5 giây<br>
+        NHẠC: dừng đột ngột sau "tiên phong" - im lặng hoàn toàn<br>
+        TREND NOTE: kết thúc bằng im lặng mạnh hơn kết thúc bằng âm nhạc
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ============================================ -->
+<!-- ENGLISH VERSION -->
+<!-- ============================================ -->
+ 
+<div class="section">
+  <div class="lang-badge en">English Version - Full Script</div>
+ 
+  <!-- EN SCENE 1 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">01</div>
+      <span class="scene-time">0:00 - 0:22</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">Opening - Wake them up</span>
+      <div class="trend-label">HOOK</div>
+      <div class="script-text">
+        2 AM. The desk light is still on. I'm reading the same page for the fifteenth time - and I still don't understand a word.<br><br>
+        Not because I'm lazy. Not because I'm not smart enough.<br><br>
+        <div class="highlight-line">Because the way we were taught to learn - is already broken.</div>
+        And I think you've felt it too.
+      </div>
+      <div class="direction">
+        VISUAL: extreme close-up of a desk at 2AM - open textbook, cold coffee, tired eyes<br>
+        AUDIO: ticking clock fading into silence, then voice<br>
+        TONE: slow, intimate - like talking to yourself in the dark
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 2 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">02</div>
+      <span class="scene-time">0:22 - 0:45</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Problem - The world won't wait</span>
+      <div class="trend-label">DATA DROP</div>
+      <div class="script-text">
+        ChatGPT reached 100 million users in 2 months. Instagram took 2.5 years. The telephone took 16.<br><br>
+        The world is not waiting for us to finish our notes.<br><br>
+        <div class="highlight-line">The skills you study today might belong to a job that doesn't exist in three years.</div>
+        So what does a student do - with that kind of speed coming at them?
+      </div>
+      <div class="direction">
+        VISUAL: screen showing the stat comparison - animated counter going up<br>
+        TREND NOTE: use "core memory unlocked" energy in delivery - make the stat hit hard<br>
+        MUSIC: begins building slowly
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 3 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">03</div>
+      <span class="scene-time">0:45 - 1:05</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Reframe - A different angle</span>
+      <div class="trend-label">PLOT TWIST</div>
+      <div class="script-text">
+        Everyone says: "AI will steal your job."<br><br>
+        They're right. But they're only telling you half the story.<br><br>
+        <div class="highlight-line">AI won't replace people. AI will replace people who don't know how to use AI.</div>
+        We can't choose to live outside this era. But we can choose to be the ones holding the most powerful tool of our generation - or not.
+      </div>
+      <div class="direction">
+        VISUAL: split screen - student afraid of AI vs. student building with AI<br>
+        TREND NOTE: deliver the reframe line with a pause before and after - let it land<br>
+        MUSIC: shift to something forward-moving, energetic
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 4 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">04</div>
+      <span class="scene-time">1:05 - 1:35</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Personal Story - Real, no filter</span>
+      <div class="trend-label">VULNERABILITY</div>
+      <div class="script-text">
+        I'm Bi. Second-year student, Information Technology, FPT University Can Tho.<br><br>
+        I'm not the top student in my class. But this semester, I understood more deeply than anyone else in my group.<br><br>
+        Not because I used AI to copy answers. But because I used AI to ask questions my professors didn't have time to fully explain.<br><br>
+        <div class="highlight-line">And for the first time in my student life - I felt like I was actually learning. Not just taking notes.</div>
+        That difference changed everything.
+      </div>
+      <div class="direction">
+        VISUAL: real laptop screen with actual code, real flashcards, real AI conversation<br>
+        TONE: direct, unscripted energy - like telling a friend, not performing<br>
+        IMPORTANT: record real screen footage, not stock footage
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 5 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">05</div>
+      <span class="scene-time">1:35 - 2:10</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Method - 3 ways to pioneer, for real</span>
+      <div class="trend-label">THE FRAMEWORK</div>
+      <div class="script-text">
+        Pioneering technology doesn't mean opening ChatGPT and pasting in your assignment.<br><br>
+        It means using AI to make yourself sharper.<br><br>
+        <strong>One:</strong> Use AI to ask better questions - not to get easy answers. <span style="color:var(--muted); font-size:14px;">(Anyone can ask. A pioneer knows what to ask.)</span><br><br>
+        <strong>Two:</strong> Use AI to test your own understanding - not to replace reading. <span style="color:var(--muted); font-size:14px;">(AI is a 24/7 tutor - but only useful if you've already thought first.)</span><br><br>
+        <strong>Three:</strong> Use AI to turn knowledge into something real. <span style="color:var(--muted); font-size:14px;">(A report. A tool. Something that has value for someone else.)</span><br><br>
+        <div class="highlight-line">That's the line between someone who studies - and someone who pioneers.</div>
+      </div>
+      <div class="direction">
+        VISUAL: 3 cards appearing one by one, soft "pop" sound each time<br>
+        TEXT ON SCREEN: appear with speech, one line per point<br>
+        TREND NOTE: "One / Two / Three" rhythm - crisp like a TED Talk that goes viral
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 6 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">06</div>
+      <span class="scene-time">2:10 - 2:28</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Warning - The part nobody says</span>
+      <div class="trend-label">HARD TRUTH</div>
+      <div class="script-text">
+        But I have to be honest with you.<br><br>
+        There's a danger nobody is talking about.<br><br>
+        <div class="highlight-line">If you use AI to avoid thinking - you are training your brain to stop thinking.</div>
+        It's not AI stealing your future. You're handing it over yourself.<br><br>
+        A tool is only as powerful as the person holding it. And that starts with being honest with yourself about why you're reaching for it.
+      </div>
+      <div class="direction">
+        VISUAL: light bulb - one side bright, one side dark<br>
+        TONE: slower, more deliberate - the most serious moment of the video<br>
+        MUSIC: drop to near silence - let the words carry the weight
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 7 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">07</div>
+      <span class="scene-time">2:28 - 2:48</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Vision - Our generation</span>
+      <div class="trend-label">THE BIGGER PICTURE</div>
+      <div class="script-text">
+        Our generation is the first to grow up alongside AI.<br><br>
+        Not the generation that has to endure it. Not the generation left behind.<br><br>
+        <div class="highlight-line">We are the first generation with a real chance to reshape how humans learn, create, and solve problems - with AI as a partner, not a threat.</div>
+        FPT students have the tools. The environment. The momentum.<br><br>
+        The only question left is: will we choose to move first?
+      </div>
+      <div class="direction">
+        VISUAL: real FPT campus moments, students working together, authentic energy<br>
+        MUSIC: building to a peak - powerful but not dramatic<br>
+        TONE: warm, certain - like someone who has found their direction
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EN SCENE 8 -->
+  <div class="scene">
+    <div class="scene-meta">
+      <div class="scene-num">08</div>
+      <span class="scene-time">2:48 - 3:00</span>
+    </div>
+    <div class="scene-body">
+      <span class="scene-title">The Close - Burn it into memory</span>
+      <div class="trend-label">THE SIGNATURE LINE</div>
+      <div class="script-text">
+        Pioneering technology doesn't start tomorrow.<br><br>
+        <div class="highlight-line">It starts with how you choose to learn - today.</div>
+        <br>
+        [Stop. Look directly into the camera.]<br><br>
+        I'm Le Van Bi - FPT University student.<br>
+        And I choose - to pioneer.
+      </div>
+      <div class="direction">
+        VISUAL: direct eye contact with camera - confident, not smiling too wide<br>
+        PACE: hold each final word an extra half beat<br>
+        MUSIC: cut to complete silence after "pioneer" - no fade out<br>
+        TREND NOTE: silence at the end hits harder than music every time
+      </div>
+    </div>
+  </div>
+ 
+</div>
+ 
+<footer>
+  Lê Văn Bi &nbsp;|&nbsp; FPT University Cần Thơ &nbsp;|&nbsp; Speak Your Mind HK SU26<br>
+  Khoa Công nghệ Thông tin
+</footer>
+ 
+</body>
+</html>
+ 
